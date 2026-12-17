@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>ปฏิทินทอง</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ปฏิทินทอง">
+<meta name="theme-color" content="#9a0d14">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="cal">
+  <div class="cal-left">
+    <div class="cal-head">
+      <button id="cal-prev" aria-label="เดือนก่อน">‹</button>
+      <span class="fu cn">福</span>
+      <div class="mid"><div id="cal-month">—</div><div id="cal-cnyear"></div></div>
+      <span class="fu cn">福</span>
+      <button id="cal-next" aria-label="เดือนถัดไป">›</button>
+    </div>
+    <div id="cal-grid"></div>
+    <div class="cal-legend"><span class="sw" style="background:#d7f0dc"></span>หยุดบริษัท/เสาร์หยุด · <span class="sw" style="background:#fbdcd5"></span>วันหยุดไทย · <span class="hdot"></span> ชิวอิก/จับโหงว · <span class="evbar"></span> มีนัด · <span class="pen">✎</span> มีลายมือ</div>
+  </div>
+  <div class="cal-right">
+    <div class="cal-top">
+      <span id="cal-title">—</span>
+      <button id="cal-today">วันนี้</button>
+      <button id="menu-open" aria-label="สำรองข้อมูล">⋯</button>
+    </div>
+    <div id="cal-cnday"></div>
+    <div id="cal-hol"></div>
+    <div id="cal-shift"></div>
+    <div id="cal-list"></div>
+    <div id="cal-range" hidden></div>
+    <form id="cal-form" autocomplete="off">
+      <input id="cal-time" type="time" aria-label="เวลา">
+      <input id="cal-text" type="text" maxlength="200" placeholder="เพิ่มนัด…" aria-label="รายละเอียดนัด">
+      <button type="button" id="cal-multi">หลายวัน</button>
+      <button type="submit">เพิ่ม</button>
+    </form>
+    <div id="ink-sec">
+      <div id="ink-bar">
+        <span class="lbl">✍️ โน้ตลายมือ</span>
+        <button class="sw-c on" data-c="#2b1a12" style="--c:#2b1a12" aria-label="ดำ"></button>
+        <button class="sw-c" data-c="#c8161f" style="--c:#c8161f" aria-label="แดง"></button>
+        <button class="sw-c" data-c="#1f4fb5" style="--c:#1f4fb5" aria-label="น้ำเงิน"></button>
+        <button class="sw-c" data-c="#138a3e" style="--c:#138a3e" aria-label="เขียว"></button>
+        <button class="sw-c hl" data-c="#ffd84d" style="--c:#ffd84d" aria-label="ไฮไลต์"></button>
+        <button id="ink-size" aria-label="ขนาดเส้น">เส้นกลาง</button>
+        <button id="ink-erase" aria-label="ยางลบ">ยางลบ</button>
+        <button id="ink-undo" aria-label="ย้อน">↶</button>
+        <button id="ink-redo" aria-label="ทำซ้ำ">↷</button>
+        <button id="ink-clear">ล้าง</button>
+        <button id="ink-big" aria-label="ขยาย">⤢</button>
+      </div>
+      <div id="ink-wrap"><canvas id="ink"></canvas><div id="ink-hint">เขียนด้วย Apple Pencil หรือนิ้วได้เลย</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="menu" hidden>
+  <div class="sheet">
+    <h2>ข้อมูลในเครื่อง</h2>
+    <p id="menu-info">—</p>
+    <div class="acts">
+      <button id="bk-export">ส่งออกไฟล์สำรอง</button>
+      <label class="btn">นำเข้าไฟล์สำรอง<input id="bk-import" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="small">ข้อมูลทั้งหมด (นัด เวรเสาร์ ลายมือ) เก็บใน iPad เครื่องนี้เท่านั้น ไม่ส่งไปที่ไหน แนะนำให้ส่งออกไฟล์สำรองเก็บไว้ใน Files / iCloud เป็นระยะ ถ้าลบแอปนี้ออกจากหน้าโฮม ข้อมูลจะหายไปด้วย</p>
+    <p id="menu-msg" class="small"></p>
+    <button id="menu-close">ปิด</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
